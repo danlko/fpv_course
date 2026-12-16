@@ -89,7 +89,7 @@ def test_route_waits_for_takeoff(node):
     assert handler.goals is None
 
 
-def test_targets_use_teacher_formula(node):
+def test_targets_use_offset_formula(node):
     handler = RouteHandler()
     handler.handle(node)
     assert handler.goals == [(4.0, 3.0), (3.0, 2.0)]
