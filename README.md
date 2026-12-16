@@ -67,11 +67,13 @@ source src/fpv_course/env.sh
 ros2 run ros_gz_sim create -world maze -name static -file src/fpv_course/models/obstacle.sdf -x 1.0 -y 2.0 -z 1.5
 ```
 
-Динамічна — під час польоту. Команду зручно набрати заздалегідь і натиснути Enter, коли в терміналі 2 з'явиться `Point 2/5 reached`:
+Динамічна — під час польоту. Команду запустіть у терміналі 3 до місії: вона дочекається повідомлення `Point 2/5` і сама додасть перешкоду:
 
 ```bash
-ros2 run ros_gz_sim create -world maze -name dynamic -file src/fpv_course/models/obstacle.sdf -x -6.0 -y 4.0 -z 1.5
+PYTHONUNBUFFERED=1 ros2 topic echo /rosout --field msg 2>/dev/null | grep -m1 "Point 2/5" && ros2 run ros_gz_sim create -world maze -name dynamic -file src/fpv_course/models/obstacle.sdf -x -6.0 -y 4.0 -z 1.5
 ```
+
+Щоб додати перешкоду вручну в будь-який момент польоту, виконайте лише частину після `&&`. Якщо дрон зупинився й обійшов її, у журналі буде ще один рядок `Obstacle on the path, replanning`.
 
 Координати — у системі Gazebo, такі самі, як на карті в RViz. Перешкода має стояти на шляху, але не на стіні, не на дроні й не в контрольній точці. Для обходу з одного боку потрібно щонайменше 1,7 м вільного місця, тому посередині вузького коридору (2,8 м) дрон її не обійде: через 20 с без шляху він сяде.
 
