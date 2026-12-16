@@ -1,0 +1,14 @@
+slam_toolbox:
+  ros__parameters:
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    mode: mapping
+    resolution: 0.1
+    min_laser_range: 0.1
+    max_laser_range: 10.0
+    map_update_interval: 1.0
+    transform_publish_period: 0.05
+    # Додавати новий скан, коли дрон перемістився хоча б на стільки метрів
+    minimum_travel_distance: 0.2

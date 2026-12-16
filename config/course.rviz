@@ -1,0 +1,63 @@
+Visualization Manager:
+  Global Options:
+    Fixed Frame: map
+    Background Color: 48; 48; 48
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Enabled: true
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Path
+      Name: Path
+      Enabled: true
+      Color: 25; 160; 60
+      Line Style: Billboards
+      Line Width: 0.06
+      Topic:
+        Value: /path
+    - Class: rviz_default_plugins/Odometry
+      Name: Flight trail
+      Enabled: true
+      Keep: 5000
+      Position Tolerance: 0.05
+      Angle Tolerance: 3
+      Covariance:
+        Value: false
+      Shape:
+        Value: Arrow
+        Color: 30; 90; 220
+        Alpha: 1
+        Shaft Length: 0.08
+        Shaft Radius: 0.04
+        Head Length: 0.01
+        Head Radius: 0.04
+      Topic:
+        Value: /odometry
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR
+      Enabled: true
+      Style: Flat Squares
+      Size (m): 0.08
+      Color Transformer: FlatColor
+      Color: 220; 40; 40
+      Topic:
+        Value: /scan
+    - Class: rviz_default_plugins/RobotModel
+      Name: Drone
+      Enabled: true
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Top
+      Scale: 48
+      X: -3.0
+      Y: 3.0
+Window Geometry:
+  Width: 1000
+  Height: 800

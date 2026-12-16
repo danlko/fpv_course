@@ -1,0 +1,11 @@
+build/
+install/
+log/
+logs/
+terrain/
+__pycache__/
+.pytest_cache/
+.coverage
+eeprom.bin
+mav.*
+/results.csv

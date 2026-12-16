@@ -1,0 +1,6 @@
+scenario,smoothing,safe_distance,max_speed,tolerance,planned_length_m,travelled_m,planning_ms,expanded_cells,replans,straight_moves,diagonal_moves,turns,mission_time_s,min_distance_m,points_reached,mean_error_m,max_error_m,error,success
+T2,-1,0.8,0.5,0.2,76.68,58.24,597.1,54497,2,466,222,54,158.6,0.74,5,0.148,0.168,,True
+T3,-1,0.8,0.5,0.2,77.38,59.27,557.3,52356,2,460,228,68,164.6,0.78,5,0.159,0.193,,True
+T4,-1,0.8,0.5,0.2,94.28,58.62,695.3,71087,3,593,258,71,161.4,0.75,5,0.164,0.191,,True
+T3+T4,-1,0.8,0.5,0.2,94.22,58.97,714.3,72501,3,631,227,72,166.4,0.75,5,0.151,0.197,,True
+blocked_point,-1,0.8,0.5,0.2,56.74,38.46,326.7,46844,2,311,187,47,139.4,0.75,4,0.144,0.17,Path to the route point was not found,False
